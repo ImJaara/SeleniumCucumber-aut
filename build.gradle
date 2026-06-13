@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.automation'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // Selenium
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.33.0'
+
+    // Cucumber
+    testImplementation 'io.cucumber:cucumber-java:7.18.1'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.18.1'
+
+    // JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+
+    // WebDriverManager
+    testImplementation 'io.github.bonigarcia:webdrivermanager:5.9.2'
+
+    // Assertions
+    testImplementation 'org.assertj:assertj-core:3.27.3'
+
+    // Logs
+    implementation 'org.slf4j:slf4j-simple:2.0.17'
+
+    testImplementation 'org.junit.platform:junit-platform-suite:1.12.2'
+    //report
+    testImplementation 'com.aventstack:extentreports:5.1.1'
+}
+
+test {
+    useJUnitPlatform()
+}
