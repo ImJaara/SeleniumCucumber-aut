@@ -1,12 +1,12 @@
-# FRAMEWORK DE AUTOMATIZACIÓN SELENIUM + CUCUMBER
+# SELENIUM + CUCUMBER AUTOMATION FRAMEWORK
 
-# Descripción
+# Description
 
-Framework de automatización de pruebas desarrollado con Java, Selenium WebDriver, Cucumber BDD, JUnit 5, Gradle y Extent Reports.
+Test automation framework developed using Java, Selenium WebDriver, Cucumber BDD, JUnit 5, Gradle, and Extent Reports.
 
-Este proyecto implementa buenas prácticas de automatización UI utilizando el patrón Page Object Model (POM), captura automática de evidencias, reportes detallados y una arquitectura escalable para pruebas funcionales.
+This project implements UI automation best practices using the Page Object Model (POM) design pattern, automatic evidence capture, detailed reporting, and a scalable architecture for functional testing.
 
-# Tecnologías Utilizadas
+# Technologies Used
 
 * Java 21
 * Selenium WebDriver 4
@@ -16,35 +16,35 @@ Este proyecto implementa buenas prácticas de automatización UI utilizando el p
 * Extent Reports
 * WebDriverManager
 
-# Características Principales
+# Key Features
 
-## Automatización de Pruebas
+## Test Automation
 
-* Automatización de pruebas web con Selenium WebDriver.
-* Implementación de Behavior Driven Development (BDD) mediante Cucumber.
-* Integración con JUnit 5.
-* Uso del patrón Page Object Model (POM).
-* Soporte para Data Tables de Cucumber.
-* Código reutilizable y fácil de mantener.
+* Web test automation using Selenium WebDriver.
+* Behavior Driven Development (BDD) implementation using Cucumber.
+* JUnit 5 integration.
+* Page Object Model (POM) design pattern.
+* Support for Cucumber Data Tables.
+* Reusable and maintainable code.
 
-## Reportes y Evidencias
+## Reports and Test Evidence
 
-* Generación automática de reportes con Extent Reports.
-* Captura de pantalla en cada paso ejecutado.
-* Captura automática de pantalla cuando un escenario falla.
-* Identificación del paso exacto donde ocurre el error.
-* Visualización del mensaje de error dentro del reporte.
-* Evidencias organizadas para facilitar el análisis de resultados.
+* Automatic report generation using Extent Reports.
+* Screenshot capture after each executed step.
+* Automatic screenshot capture when a scenario fails.
+* Identification of the exact step where an error occurs.
+* Error message displayed within the report.
+* Organized test evidence to facilitate result analysis.
 
-## Utilidades del Framework
+## Framework Utilities
 
-* Gestión automática de drivers mediante WebDriverManager.
-* Inicialización centralizada del navegador.
-* Hooks para configuración y limpieza de escenarios.
-* Seguimiento de pasos ejecutados.
-* Gestión de errores para mejorar la trazabilidad de fallos.
+* Automatic driver management using WebDriverManager.
+* Centralized browser initialization.
+* Hooks for scenario setup and cleanup.
+* Execution step tracking.
+* Error handling to improve failure traceability.
 
-# Estructura del Proyecto
+# Project Structure
 
 ```text
 src
@@ -71,138 +71,156 @@ src
 └── README.md
 ```
 
-# Patrón de Diseño
+# Design Pattern
 
-El framework utiliza el patrón Page Object Model (POM).
+The framework uses the Page Object Model (POM) design pattern.
 
-Beneficios:
+Benefits:
 
-* Mayor mantenibilidad.
-* Menor duplicación de código.
-* Separación clara entre lógica de negocio y automatización.
-* Escalabilidad para nuevos casos de prueba.
-* Mejor legibilidad del código.
+* Improved maintainability.
+* Reduced code duplication.
+* Clear separation between business logic and automation logic.
+* Scalability for new test cases.
+* Improved code readability.
 
-# Ejecución de Pruebas
+# Test Execution
 
-Ejecutar todas las pruebas:
+Run all tests:
 
+```bash
 gradlew test
+```
 
-Ejecutar escenarios por etiqueta:
+Run scenarios by tag:
 
+```java
 @ConfigurationParameter(
-key = FILTER_TAGS_PROPERTY_NAME,
-value = "@Test01"
+    key = FILTER_TAGS_PROPERTY_NAME,
+    value = "@Test01"
 )
+```
 
-Luego ejecutar:
+Then execute:
 
+```bash
 gradlew test
+```
 
-# Estrategia de Captura de Evidencias
+# Test Evidence Capture Strategy
 
-## Captura por Paso
+## Step-by-Step Screenshot Capture
 
-El framework genera automáticamente una captura de pantalla después de cada paso ejecutado y la adjunta al reporte.
+The framework automatically captures a screenshot after each executed step and attaches it to the report.
 
-## Captura por Error
+## Failure Screenshot Capture
 
-Cuando un escenario falla:
+When a scenario fails:
 
-* Se genera una captura final.
-* Se identifica el paso que produjo el error.
-* Se registra el mensaje de error.
-* Se adjunta la evidencia correspondiente al reporte.
+* A final screenshot is generated.
+* The step that caused the failure is identified.
+* The error message is recorded.
+* The corresponding evidence is attached to the report.
 
-Ejemplo:
+Example:
 
-❌ Escenario Fallido
+❌ **Failed Scenario**
 
-Paso:
-Then el usuario realiza el checkout
+Step:
+
+Then the user completes the checkout
 
 Error:
+
 expected: <A> but was: <B>
 
-# Reportes
+# Reports
 
-Al finalizar la ejecución se genera automáticamente un reporte HTML utilizando Extent Reports.
+After execution, an HTML report is automatically generated using Extent Reports.
 
-Ubicación:
+Location:
 
+```text
 build/reports/ExtentReport.html
+```
 
-El reporte incluye:
+The report includes:
 
-* Resumen de ejecución.
-* Escenarios exitosos.
-* Escenarios fallidos.
-* Evidencia por cada paso.
-* Capturas de pantalla.
-* Mensajes de error.
-* Tiempos de ejecución.
+* Execution summary.
+* Passed scenarios.
+* Failed scenarios.
+* Evidence for each step.
+* Screenshots.
+* Error messages.
+* Execution times.
 
-# Ejemplo de Escenario
+# Scenario Example
 
-Feature: Flujo de Compra
+```gherkin
+Feature: Purchase Flow
 
-Scenario: Realizar Compra
+Scenario: Complete Purchase
 
-Given el usuario abre la página de login
-When el usuario ingresa credenciales válidas
-Then el usuario visualiza el inventario
-And el usuario agrega productos al carrito
-And el usuario completa el checkout
+Given the user opens the login page
+When the user enters valid credentials
+Then the user sees the inventory page
+And the user adds products to the cart
+And the user completes the checkout
+```
 
-# Comandos Gradle
+# Gradle Commands
 
-Limpiar proyecto:
+Clean the project:
 
+```bash
 gradlew clean
+```
 
-Ejecutar pruebas:
+Run tests:
 
+```bash
 gradlew test
+```
 
-Compilar proyecto:
+Build the project:
 
+```bash
 gradlew build
+```
 
-# Capacidades Actuales
+# Current Capabilities
 
-* Automatización Web con Selenium.
-* Pruebas BDD con Cucumber.
-* Ejecución con JUnit 5.
-* Reportes Extent Reports.
-* Evidencia por paso.
-* Captura automática de errores.
-* Seguimiento de pasos ejecutados.
-* Implementación Page Object Model.
-* Gestión automática de drivers.
-* Arquitectura escalable para nuevos escenarios.
+* Web automation using Selenium.
+* BDD testing with Cucumber.
+* Test execution with JUnit 5.
+* Extent Reports integration.
+* Step-by-step test evidence.
+* Automatic failure screenshots.
+* Execution step tracking.
+* Page Object Model implementation.
+* Automatic driver management.
+* Scalable architecture for new scenarios.
 
-# Mejoras Futuras
+# Future Improvements
 
-Posibles extensiones del framework:
+Potential framework extensions:
 
-* Ejecución paralela.
-* Pruebas Cross Browser.
-* Integración con Jenkins o GitHub Actions.
-* Ejecución mediante Docker.
-* Integración con Selenium Grid.
-* Automatización de APIs con REST Assured.
-* Validación de Base de Datos.
-* Gestión avanzada de datos de prueba.
-* Configuración por ambientes (QA, UAT, Producción).
+* Parallel execution.
+* Cross-browser testing.
+* Jenkins or GitHub Actions integration.
+* Docker-based execution.
+* Selenium Grid integration.
+* API automation using REST Assured.
+* Database validation.
+* Advanced test data management.
+* Environment-specific configuration (QA, UAT, Production).
 
-# Autor
+# Author
 
 Matías Solís
 
 QA Automation Engineer
 
-Tecnologías:
+Technologies:
 
 * Selenium WebDriver
 * Java
@@ -210,8 +228,8 @@ Tecnologías:
 * JUnit 5
 * REST Assured
 * SQL
-* Automatización de Pruebas
+* Test Automation
 
-# Licencia
+# License
 
-Proyecto desarrollado con fines educativos, demostración de conocimientos y construcción de portafolio profesional de automatización de pruebas.
+Project developed for educational purposes, knowledge demonstration, and professional test automation portfolio development.
